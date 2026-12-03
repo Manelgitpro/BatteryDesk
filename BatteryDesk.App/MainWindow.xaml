@@ -127,7 +127,7 @@
         </Grid>
         <DockPanel Grid.Row="5" Margin="0,18,0,0">
             <TextBlock Text="BatteryDesk · Monitor dedicado ao Delux M800 Pro" Foreground="{StaticResource TextMuted}" FontSize="11" />
-            <TextBlock Text="v0.8.0 · Windows" Foreground="{StaticResource TextMuted}" FontSize="11" DockPanel.Dock="Right" />
+            <TextBlock Text="v0.8.1 · Windows" Foreground="{StaticResource TextMuted}" FontSize="11" DockPanel.Dock="Right" />
         </DockPanel>
     </Grid>
 </Window>

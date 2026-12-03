@@ -33,7 +33,7 @@ Esse pedido não é um comando de configuração conhecido. Mesmo assim, por env
 
 O ícone consome somente o último percentual obtido após autorização explícita. Ele não dispara consulta ativa nem faz polling em segundo plano. As preferências e o último percentual autorizado são gravados localmente.
 
-O indicador vermelho com `!` aparece somente quando a última leitura válida é inferior a 20% e tem até seis horas. Leituras antigas não ativam o indicador; o tooltip informa que o dado está antigo. O alerta é exclusivamente visual: não usar balões, toasts, sons ou janelas pop-up.
+O ícone usa contorno verde quando a última leitura válida é de 20% ou mais e tem até seis horas. Usa contorno vermelho com `!` somente quando a leitura é inferior a 20% e tem até seis horas; o tooltip mostra a porcentagem e o horário. Leituras antigas não ativam o indicador; o tooltip informa que o dado está antigo. O alerta é exclusivamente visual: não usar balões, toasts, sons ou janelas pop-up.
 
 ## Revisão obrigatória para qualquer evolução do leitor
 

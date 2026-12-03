@@ -1,4 +1,4 @@
-# BatteryDesk v0.8.0
+# BatteryDesk v0.8.1
 
 Aplicativo desktop para Windows 10/11, desenvolvido em C#/.NET 10 e WPF, dedicado ao monitoramento da bateria do mouse **Delux M800 Pro** pelo receptor USB de 2,4 GHz.
 
@@ -11,7 +11,7 @@ Aplicativo desktop para Windows 10/11, desenvolvido em C#/.NET 10 e WPF, dedicad
 - Exibição do percentual real e do estado de carga quando o receptor retorna dados válidos.
 - Preferência para exibir o mouse na área de notificação do Windows.
 - Ícone da bandeja com a última leitura autorizada; não há consulta automática nem polling em segundo plano.
-- Indicador vermelho com ponto de exclamação quando uma leitura recente informa bateria abaixo de 20%.
+- Ícone nativo da bandeja com contorno verde no estado normal e contorno vermelho com ponto de exclamação quando uma leitura recente informa bateria abaixo de 20%. A porcentagem exata e o horário aparecem ao passar o mouse sobre o ícone.
 - Leituras com mais de seis horas são identificadas como antigas e não acionam o alerta de bateria baixa.
 - Menu do ícone para abrir o BatteryDesk ou sair do aplicativo.
 
