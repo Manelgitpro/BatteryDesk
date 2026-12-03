@@ -81,6 +81,11 @@ public sealed class HidEnumerator
                 if (HidD_GetAttributes(handle, ref attributes) == 0)
                     continue;
 
+                // Este aplicativo é dedicado ao receptor Delux M800 Pro.
+                // Os demais dispositivos são ignorados após a leitura dos atributos com acesso desejado zero.
+                if (attributes.VendorId != 0x248A || attributes.ProductId != 0x5B2F)
+                    continue;
+
                 var caps = ReadCapabilities(handle);
                 var (interfaceNumber, collectionNumber) = ParsePathIndexes(devicePath);
 

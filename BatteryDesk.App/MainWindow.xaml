@@ -1,19 +1,16 @@
 <Window x:Class="BatteryDesk.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="BatteryDesk" Height="800" Width="1160" MinHeight="650" MinWidth="900"
+        Title="BatteryDesk · Delux M800 Pro" Height="760" Width="1080"
+        MinHeight="650" MinWidth="900"
         WindowStartupLocation="CenterScreen" Background="{StaticResource WindowBg}"
         Foreground="{StaticResource TextPrimary}" FontFamily="Segoe UI">
     <Grid Margin="28">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="22" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="18" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" /><RowDefinition Height="22" />
+            <RowDefinition Height="Auto" /><RowDefinition Height="18" />
+            <RowDefinition Height="*" /><RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-
         <DockPanel Grid.Row="0">
             <StackPanel Orientation="Horizontal">
                 <Border Width="48" Height="48" CornerRadius="14" Background="#203B3A" Margin="0,0,13,0">
@@ -22,91 +19,59 @@
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="BatteryDesk" FontSize="25" FontWeight="Bold" />
-                    <TextBlock Text="WIRELESS DEVICE MONITOR" FontSize="10"
+                    <TextBlock Text="DELUX M800 PRO · BATTERY MONITOR" FontSize="10"
                                Foreground="{StaticResource TextMuted}" FontWeight="SemiBold" />
                 </StackPanel>
             </StackPanel>
             <Border DockPanel.Dock="Right" Background="#18352F" CornerRadius="12" Padding="12,7"
                     VerticalAlignment="Center">
-                <TextBlock Text="USB / HID DISCOVERY" Foreground="{StaticResource Accent}"
+                <TextBlock Text="2,4 GHz · HID" Foreground="{StaticResource Accent}"
                            FontSize="10" FontWeight="Bold" />
             </Border>
         </DockPanel>
-
         <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="Seus dispositivos" FontSize="22" FontWeight="SemiBold" />
-                <TextBlock Text="Descoberta local de interfaces HID conectadas ao Windows."
+                <TextBlock Text="Monitoramento do mouse" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="Consulta a bateria do Delux M800 Pro pelo receptor USB de 2,4 GHz."
                            Foreground="{StaticResource TextMuted}" Margin="0,5,0,0" />
             </StackPanel>
-            <Button x:Name="RefreshButton" Grid.Column="1" Content="↻  Procurar dispositivos"
+            <Button x:Name="RefreshButton" Grid.Column="1" Content="↻  Consultar bateria"
                     Click="Refresh_Click" VerticalAlignment="Center" />
         </Grid>
-
         <Grid Grid.Row="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1.55*" />
-                <ColumnDefinition Width="18" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Border Grid.Column="0" Background="{StaticResource PanelBg}"
-                    BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1"
-                    CornerRadius="18" Padding="20">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1" CornerRadius="18" Padding="20">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,15">
-                        <DockPanel>
-                            <TextBlock Text="DISPOSITIVOS E COLEÇÕES HID" FontSize="11"
-                                       FontWeight="Bold" Foreground="{StaticResource TextMuted}" />
-                            <TextBlock x:Name="DeviceCountText" Text="0 interfaces"
-                                       DockPanel.Dock="Right" FontSize="11"
-                                       Foreground="{StaticResource TextMuted}" />
-                        </DockPanel>
-                        <TextBlock Text="A lista pode conter interfaces internas do Windows e não apenas periféricos."
+                        <TextBlock Text="RECEPTOR DELUX M800 PRO" FontSize="11" FontWeight="Bold"
+                                   Foreground="{StaticResource TextMuted}" />
+                        <TextBlock Text="Dispositivo identificado e dados da última consulta."
                                    FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0"
                                    TextWrapping="Wrap" />
+                        <TextBlock x:Name="DeviceCountText" Text="Aguardando consulta" FontSize="11"
+                                   Foreground="{StaticResource Accent}" Margin="0,10,0,0" />
                     </StackPanel>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <ItemsControl x:Name="DevicesList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Background="{StaticResource PanelAlt}" CornerRadius="13"
-                                            Padding="15" Margin="0,0,0,10">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding Name}" FontSize="14"
-                                                           FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                <TextBlock Text="{Binding Manufacturer}" FontSize="11"
-                                                           Foreground="{StaticResource TextMuted}" Margin="0,3,0,0" />
-                                                <TextBlock Text="{Binding HardwareId}" FontSize="11"
-                                                           Foreground="#8CB8FF" Margin="0,7,0,0" />
-                                                <TextBlock Text="{Binding BatteryText}" FontSize="12"
-                                                           Foreground="{StaticResource Accent}" FontWeight="SemiBold"
-                                                           Margin="0,7,0,0" />
-                                                <TextBlock Text="{Binding Serial}" FontSize="10"
-                                                           Foreground="{StaticResource TextMuted}" Margin="0,3,0,0" />
-                                                <TextBlock Text="{Binding InterfaceText}" FontSize="10"
-                                                           Foreground="{StaticResource TextMuted}" Margin="0,3,0,0" />
-                                                <TextBlock Text="{Binding TechnicalDetails}" FontSize="10"
-                                                           Foreground="#B7C9C5" TextWrapping="Wrap"
-                                                           Margin="0,7,0,0" />
-                                                <TextBlock Text="{Binding Status}" FontSize="10"
-                                                           Foreground="#E7B96B" Margin="0,7,0,0" />
-                                            </StackPanel>
-                                            <Border Grid.Column="1" Background="#26364A" CornerRadius="9"
-                                                    Padding="9,5" VerticalAlignment="Top">
-                                                <TextBlock Text="HID" FontSize="10" FontWeight="Bold"
-                                                           Foreground="#CBD5E1" />
-                                            </Border>
-                                        </Grid>
+                                    <Border Background="{StaticResource PanelAlt}" CornerRadius="13" Padding="16" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Manufacturer}" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0" />
+                                            <TextBlock Text="{Binding BatteryText}" FontSize="21" Foreground="{StaticResource Accent}"
+                                                       FontWeight="Bold" Margin="0,15,0,0" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#E7B96B"
+                                                       Margin="0,7,0,0" TextWrapping="Wrap" />
+                                            <Border Height="1" Background="{StaticResource BorderBrushSoft}" Margin="0,14,0,12" />
+                                            <TextBlock Text="{Binding HardwareId}" FontSize="11" Foreground="#8CB8FF" />
+                                            <TextBlock Text="{Binding InterfaceText}" FontSize="10" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0" />
+                                            <TextBlock Text="{Binding TechnicalDetails}" FontSize="10" Foreground="#B7C9C5"
+                                                       TextWrapping="Wrap" Margin="0,7,0,0" />
+                                            <TextBlock Text="{Binding Serial}" FontSize="10" Foreground="{StaticResource TextMuted}" Margin="0,7,0,0" />
+                                        </StackPanel>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -114,120 +79,55 @@
                     </ScrollViewer>
                 </DockPanel>
             </Border>
-
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
-                        BorderThickness="1" CornerRadius="18" Padding="21">
-                    <StackPanel>
-                        <TextBlock Text="STATUS DA DESCOBERTA" FontSize="11" FontWeight="Bold"
-                                   Foreground="{StaticResource TextMuted}" />
-                        <TextBlock x:Name="StatusText" Text="Pronto para procurar" FontSize="18"
-                                   FontWeight="SemiBold" Margin="0,15,0,5" />
-                        <TextBlock x:Name="StatusDetailText"
-                                   Text="Consulta local de interfaces HID. O BatteryDesk já consegue consultar o receptor compatível do Delux M800 Pro em 2,4 GHz."
-                                   Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" FontSize="12" />
-                        <Border Height="1" Background="{StaticResource BorderBrushSoft}" Margin="0,18,0,15" />
-                        <TextBlock Text="ÚLTIMA VERIFICAÇÃO" FontSize="10" FontWeight="Bold"
-                                   Foreground="{StaticResource TextMuted}" />
-                        <TextBlock x:Name="LastScanText" Text="Ainda não executada" FontSize="13"
-                                   Margin="0,6,0,0" />
-                    </StackPanel>
-                </Border>
-
-                <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
-                        BorderThickness="1" CornerRadius="18" Padding="21" Margin="0,16,0,0">
-                    <StackPanel>
-                        <TextBlock Text="ÍCONES NA ÁREA DE NOTIFICAÇÃO" FontSize="11" FontWeight="Bold"
-                                   Foreground="{StaticResource TextMuted}" />
-                        <TextBlock Text="Escolha quais baterias deseja acompanhar na bandeja do Windows."
-                                   Foreground="{StaticResource TextMuted}" FontSize="12"
-                                   TextWrapping="Wrap" Margin="0,8,0,10" />
-                        <CheckBox x:Name="ShowDeluxInTrayCheckBox"
-                                  Content="Mouse Delux M800 Pro · leitura real"
-                                  Foreground="{StaticResource TextPrimary}" FontSize="12"
-                                  Margin="0,4,0,8"
-                                  Checked="TraySelection_Changed" Unchecked="TraySelection_Changed" />
-                        <CheckBox x:Name="ShowZeusInTrayCheckBox"
-                                  Content="Fone Redragon Zeus Pro · estimativa"
-                                  Foreground="{StaticResource TextPrimary}" FontSize="12"
-                                  Margin="0,4,0,8"
-                                  Checked="TraySelection_Changed" Unchecked="TraySelection_Changed" />
-                        <TextBlock Text="Cada dispositivo selecionado terá seu próprio ícone com o percentual. O mouse usa a última consulta autorizada; o Zeus usa uma estimativa por tempo, supondo que a carga começou próxima de 0% e uso contínuo após retirar o USB-C."
-                                   Foreground="{StaticResource TextMuted}" FontSize="11"
-                                   TextWrapping="Wrap" Margin="0,6,0,0" />
-                        <TextBlock Text="Ao fechar a janela, o BatteryDesk ficará na bandeja enquanto houver pelo menos um ícone selecionado. Use o menu do ícone para reabrir ou sair."
-                                   Foreground="{StaticResource Accent}" FontSize="11"
-                                   TextWrapping="Wrap" Margin="0,9,0,0" />
-                    </StackPanel>
-                </Border>
-
-                <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
-                        BorderThickness="1" CornerRadius="18" Padding="21" Margin="0,16,0,0">
-                    <StackPanel>
-                        <TextBlock Text="PROTEÇÃO DO DISPOSITIVO" FontSize="11" FontWeight="Bold"
-                                   Foreground="{StaticResource TextMuted}" />
-                        <TextBlock Text="O BatteryDesk não altera configurações, firmware, memória, iluminação, pareamento ou modos dos periféricos."
-                                   FontSize="14" FontWeight="SemiBold" Margin="0,13,0,6"
-                                   TextWrapping="Wrap" />
-                        <TextBlock Text="A captura do Zeus Pro é passiva. A consulta de bateria do Delux envia uma solicitação de telemetria somente depois de sua confirmação explícita em cada varredura."
-                                   Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
-                        <TextBlock Text="Sem autorização, nenhum pacote ativo é enviado. Nenhuma porcentagem fictícia será apresentada como leitura real."
-                                   Foreground="{StaticResource Accent}" FontSize="12"
-                                   TextWrapping="Wrap" Margin="0,12,0,0" />
-                    </StackPanel>
-                </Border>
-
-                <Border Background="#1A3038" BorderBrush="#315363" BorderThickness="1"
-                        CornerRadius="16" Padding="18" Margin="0,16,0,0">
-                    <StackPanel>
-                        <TextBlock Text="CARREGAMENTO DO ZEUS PRO" Foreground="{StaticResource Accent}"
-                                   FontSize="10" FontWeight="Bold" />
-                        <TextBlock x:Name="ZeusChargeStatusText" Text="Aguardando conexão USB-C..."
-                                   FontSize="15" FontWeight="SemiBold" Margin="0,8,0,4"
-                                   TextWrapping="Wrap" />
-                        <TextBlock x:Name="ZeusChargeTimerText" Text="--:--:--" FontSize="30"
-                                   FontWeight="Bold" Foreground="{StaticResource TextPrimary}"
-                                   Margin="0,6,0,2" />
-                        <TextBlock x:Name="ZeusChargeProgressText" Text="Tempo decorrido: aguardando início"
-                                   FontSize="11" Foreground="#B7C9C5" Margin="0,0,0,8" />
-                        <ProgressBar x:Name="ZeusChargeProgressBar" Minimum="0" Maximum="100"
-                                     Value="0" Height="8" />
-                        <TextBlock x:Name="ZeusChargeDetailText"
-                                   Text="Ao conectar o H510-PRO USB-C ao computador, a contagem de referência começa automaticamente."
-                                   FontSize="11" Foreground="#B7C9C5" TextWrapping="Wrap"
-                                   Margin="0,10,0,0" />
-                        <Button x:Name="ResetZeusChargeButton" Content="Resetar ciclo"
-                                Click="ResetZeusCharge_Click" IsEnabled="False"
-                                Margin="0,13,0,0" />
-                    </StackPanel>
-                </Border>
-
-                <Border Background="#172B2B" BorderBrush="#285348" BorderThickness="1"
-                        CornerRadius="16" Padding="18" Margin="0,16,0,0">
-                    <StackPanel>
-                        <TextBlock Text="INVESTIGAÇÃO DO ZEUS PRO" Foreground="{StaticResource Accent}"
-                                   FontSize="10" FontWeight="Bold" />
-                        <TextBlock Text="Captura passiva do protocolo USB" FontSize="15"
-                                   FontWeight="SemiBold" Margin="0,7,0,4" />
-                        <TextBlock Text="Registra somente relatórios HID de entrada na coleção proprietária 0xF100 do H510-PRO. Não envia comandos ao headset."
-                                   TextWrapping="Wrap" Foreground="#B7C9C5" FontSize="12" />
-                        <Button x:Name="CaptureZeusButton" Content="Capturar relatórios por 30 segundos"
-                                Click="CaptureZeus_Click" IsEnabled="False" Margin="0,13,0,8" />
-                        <TextBlock x:Name="ZeusCaptureStatusText"
-                                   Text="Faça uma varredura para localizar a coleção proprietária 0xF100."
-                                   TextWrapping="Wrap" Foreground="#B7C9C5" FontSize="11" />
-                    </StackPanel>
-                </Border>
+                    <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
+                            BorderThickness="1" CornerRadius="18" Padding="21">
+                        <StackPanel>
+                            <TextBlock Text="STATUS DA BATERIA" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" />
+                            <TextBlock x:Name="StatusText" Text="Pronto para consultar" FontSize="18"
+                                       FontWeight="SemiBold" Margin="0,15,0,5" TextWrapping="Wrap" />
+                            <TextBlock x:Name="StatusDetailText"
+                                       Text="Conecte o receptor USB do Delux M800 Pro e clique em Consultar bateria."
+                                       Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" FontSize="12" />
+                            <Border Height="1" Background="{StaticResource BorderBrushSoft}" Margin="0,18,0,15" />
+                            <TextBlock Text="ÚLTIMA CONSULTA" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMuted}" />
+                            <TextBlock x:Name="LastScanText" Text="Ainda não executada" FontSize="13" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
+                            BorderThickness="1" CornerRadius="18" Padding="21" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="ÍCONE NA ÁREA DE NOTIFICAÇÃO" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" />
+                            <CheckBox x:Name="ShowDeluxInTrayCheckBox" Content="Mostrar bateria do Delux na bandeja do Windows"
+                                      Foreground="{StaticResource TextPrimary}" FontSize="12" Margin="0,13,0,8"
+                                      Checked="TraySelection_Changed" Unchecked="TraySelection_Changed" />
+                            <TextBlock Text="Quando uma leitura autorizada e recente indicar menos de 20%, o ícone exibirá um alerta vermelho com um ponto de exclamação. Não haverá som, balão ou janela pop-up."
+                                       Foreground="{StaticResource TextMuted}" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,0" />
+                            <TextBlock Text="O ícone usa somente a última leitura autorizada. Ele nunca consulta o mouse automaticamente. Leituras com mais de 6 horas são identificadas como antigas e não acionam o alerta de bateria baixa."
+                                       Foreground="{StaticResource Accent}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            <TextBlock Text="Com o ícone ativado, fechar ou minimizar a janela mantém o BatteryDesk na bandeja. Use o menu do ícone para reabrir ou sair."
+                                       Foreground="{StaticResource TextMuted}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderBrushSoft}"
+                            BorderThickness="1" CornerRadius="18" Padding="21" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="PROTEÇÃO DO DISPOSITIVO" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" />
+                            <TextBlock Text="O BatteryDesk não altera configurações, firmware, memória, iluminação, pareamento ou modos do mouse."
+                                       FontSize="14" FontWeight="SemiBold" Margin="0,13,0,6" TextWrapping="Wrap" />
+                            <TextBlock Text="A consulta ativa envia somente uma solicitação específica de telemetria de bateria ao receptor Delux M800 Pro. Ela exige sua confirmação em cada consulta; se você escolher Não, nenhum pacote será enviado ao receptor."
+                                       Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
+                            <TextBlock Text="Nenhum percentual fictício é apresentado como leitura real. A bandeja não realiza comunicação com o periférico."
+                                       Foreground="{StaticResource Accent}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
         </Grid>
-
         <DockPanel Grid.Row="5" Margin="0,18,0,0">
-            <TextBlock Text="BatteryDesk · Descoberta USB/HID local"
-                       Foreground="{StaticResource TextMuted}" FontSize="11" />
-            <TextBlock Text="v0.7.0 · Windows" Foreground="{StaticResource TextMuted}"
-                       FontSize="11" DockPanel.Dock="Right" />
+            <TextBlock Text="BatteryDesk · Monitor dedicado ao Delux M800 Pro" Foreground="{StaticResource TextMuted}" FontSize="11" />
+            <TextBlock Text="v0.8.0 · Windows" Foreground="{StaticResource TextMuted}" FontSize="11" DockPanel.Dock="Right" />
         </DockPanel>
     </Grid>
 </Window>

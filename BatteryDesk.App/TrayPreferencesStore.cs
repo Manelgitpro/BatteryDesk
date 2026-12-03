@@ -6,7 +6,6 @@ namespace BatteryDesk;
 internal sealed class TrayPreferences
 {
     public bool ShowDeluxMouse { get; set; }
-    public bool ShowZeusHeadset { get; set; }
     public int? LastDeluxBatteryPercent { get; set; }
     public DateTimeOffset? LastDeluxReadingAt { get; set; }
 }
@@ -15,23 +14,16 @@ internal sealed class TrayPreferencesStore
 {
     private readonly string _settingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "BatteryDesk",
-        "TrayPreferences.json");
+        "BatteryDesk", "TrayPreferences.json");
 
     public TrayPreferences Load()
     {
         try
         {
-            if (!File.Exists(_settingsPath))
-                return new TrayPreferences();
-
-            return JsonSerializer.Deserialize<TrayPreferences>(File.ReadAllText(_settingsPath))
-                   ?? new TrayPreferences();
+            if (!File.Exists(_settingsPath)) return new TrayPreferences();
+            return JsonSerializer.Deserialize<TrayPreferences>(File.ReadAllText(_settingsPath)) ?? new TrayPreferences();
         }
-        catch
-        {
-            return new TrayPreferences();
-        }
+        catch { return new TrayPreferences(); }
     }
 
     public void Save(TrayPreferences preferences)
@@ -39,9 +31,7 @@ internal sealed class TrayPreferencesStore
         try
         {
             var directory = Path.GetDirectoryName(_settingsPath);
-            if (string.IsNullOrWhiteSpace(directory))
-                return;
-
+            if (string.IsNullOrWhiteSpace(directory)) return;
             Directory.CreateDirectory(directory);
             var temporaryPath = _settingsPath + ".tmp";
             File.WriteAllText(temporaryPath, JsonSerializer.Serialize(preferences));
@@ -49,7 +39,7 @@ internal sealed class TrayPreferencesStore
         }
         catch
         {
-            // Tray preferences are best-effort; persistence must not affect the devices.
+            // Preferências locais são best-effort e nunca interferem na comunicação HID.
         }
     }
 }
