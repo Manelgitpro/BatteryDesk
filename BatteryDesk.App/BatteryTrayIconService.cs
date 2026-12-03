@@ -145,7 +145,7 @@ internal sealed class BatteryTrayIconService : IDisposable
             // Divisão superior do mouse e roda de rolagem.
             graphics.DrawLine(mousePen, 16, 4, 16, 12);
             using var wheelBrush = new SolidBrush(outlineColor);
-            graphics.FillRoundedRectangle(wheelBrush, new Rectangle(14.5f, 7f, 3f, 5f), 1.5f);
+            graphics.FillRoundedRectangle(wheelBrush, new RectangleF(14.5f, 7f, 3f, 5f), 1.5f);
 
             if (visualState == "low")
             {
